@@ -1,0 +1,12 @@
+target/
+data/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+.env
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store

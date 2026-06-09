@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: url-shortner
+  datasource:
+    url: jdbc:h2:file:./data/url-shortner-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  short-url:
+    base-url: http://localhost:8080
+    code-length: 7
+    max-generation-attempts: 10

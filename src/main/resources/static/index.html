@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>URL Shortner</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <p class="eyebrow">Spring Boot URL Shortner</p>
+        <h1 id="app-title">Create short links with click tracking.</h1>
+
+        <form id="shorten-form" class="shorten-form">
+          <label for="long-url">Long URL</label>
+          <div class="form-row">
+            <input id="long-url" name="longUrl" type="url" placeholder="https://example.com/a/very/long/path" required>
+            <button type="submit">Shorten</button>
+          </div>
+
+          <label for="custom-alias">Custom alias</label>
+          <input id="custom-alias" name="customAlias" type="text" minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]*" placeholder="optional">
+        </form>
+
+        <section id="result-panel" class="result-panel" hidden>
+          <span>Short URL</span>
+          <a id="short-url" href="#" target="_blank" rel="noreferrer"></a>
+          <button id="copy-result" type="button">Copy</button>
+        </section>
+
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <section class="links-panel" aria-labelledby="links-title">
+        <div class="panel-header">
+          <h2 id="links-title">Recent links</h2>
+          <button id="refresh-links" type="button">Refresh</button>
+        </div>
+        <div id="links-list" class="links-list"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
