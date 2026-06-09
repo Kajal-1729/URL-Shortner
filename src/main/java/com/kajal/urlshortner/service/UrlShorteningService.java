@@ -35,6 +35,11 @@ public class UrlShorteningService {
 
     @Transactional
     public ShortUrlResponse createShortUrl(CreateShortUrlRequest request) {
+        return createShortUrl(request, properties.getBaseUrl());
+    }
+
+    @Transactional
+    public ShortUrlResponse createShortUrl(CreateShortUrlRequest request, String publicBaseUrl) {
         String normalizedUrl = normalizeAndValidate(request.getLongUrl());
         String code = chooseCode(request.getCustomAlias());
 
@@ -42,22 +47,32 @@ public class UrlShorteningService {
         shortUrl.setCode(code);
         shortUrl.setLongUrl(normalizedUrl);
 
-        return toResponse(shortUrlRepository.save(shortUrl));
+        return toResponse(shortUrlRepository.save(shortUrl), publicBaseUrl);
     }
 
     @Transactional(readOnly = true)
     public List<ShortUrlResponse> listUrls() {
+        return listUrls(properties.getBaseUrl());
+    }
+
+    @Transactional(readOnly = true)
+    public List<ShortUrlResponse> listUrls(String publicBaseUrl) {
         return shortUrlRepository.findAll()
             .stream()
             .sorted((left, right) -> right.getCreatedAt().compareTo(left.getCreatedAt()))
-            .map(this::toResponse)
+            .map(shortUrl -> toResponse(shortUrl, publicBaseUrl))
             .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public ShortUrlResponse getStats(String code) {
+        return getStats(code, properties.getBaseUrl());
+    }
+
+    @Transactional(readOnly = true)
+    public ShortUrlResponse getStats(String code, String publicBaseUrl) {
         ShortUrl shortUrl = findByCode(code);
-        return toResponse(shortUrl);
+        return toResponse(shortUrl, publicBaseUrl);
     }
 
     @Transactional
@@ -131,8 +146,8 @@ public class UrlShorteningService {
         }
     }
 
-    private ShortUrlResponse toResponse(ShortUrl shortUrl) {
-        String baseUrl = properties.getBaseUrl().replaceAll("/$", "");
+    private ShortUrlResponse toResponse(ShortUrl shortUrl, String publicBaseUrl) {
+        String baseUrl = publicBaseUrl.replaceAll("/$", "");
         return new ShortUrlResponse(
             shortUrl.getCode(),
             shortUrl.getLongUrl(),
