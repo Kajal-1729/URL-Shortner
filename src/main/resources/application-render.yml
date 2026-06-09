@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:/tmp/url-shortner-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false
+
+app:
+  short-url:
+    base-url: "${PUBLIC_BASE_URL:${RENDER_EXTERNAL_URL:http://localhost:${PORT:8080}}}"

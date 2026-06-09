@@ -56,6 +56,17 @@ Password:
 mvn test
 ```
 
+## Deploy on Render
+
+This project is Render-ready with Docker because Render supports Java through Docker images.
+
+1. Push this repository to GitHub.
+2. In Render, create a new Blueprint or Web Service from `https://github.com/Kajal-1729/URL-Shortner`.
+3. Use the included `render.yaml`, or choose Docker manually.
+4. After Render creates the service, set `PUBLIC_BASE_URL` to the generated `https://...onrender.com` URL if it is not already picked up from `RENDER_EXTERNAL_URL`.
+
+The app listens on Render's `$PORT` automatically.
+
 ## API Endpoints
 
 ### Create Short URL

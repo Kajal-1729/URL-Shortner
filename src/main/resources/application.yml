@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: "${PORT:8080}"
 
 spring:
   application:
@@ -22,6 +22,6 @@ spring:
 
 app:
   short-url:
-    base-url: http://localhost:8080
+    base-url: "${PUBLIC_BASE_URL:http://localhost:${PORT:8080}}"
     code-length: 7
     max-generation-attempts: 10

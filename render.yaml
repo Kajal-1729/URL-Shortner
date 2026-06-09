@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: url-shortner
+    runtime: docker
+    repo: https://github.com/Kajal-1729/URL-Shortner
+    branch: master
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
